@@ -26,7 +26,7 @@ Deployed URL: https://f1-paddock-alpha.vercel.app
   or name. *(Advanced feature: search and filter.)*
 - **Compare Drivers** — pick any two drivers and see their 2026 season and
   career numbers side by side, with the leader of each statistic highlighted.
-- **Teams** — the 10 constructors in championship order, with their bases,
+- **Teams** — the 11 constructors in championship order, with their bases,
   team principals, drivers, and title history.
 - **Race Schedule** — all 23 Grands Prix of the 2026 season, filterable by month.
 - **Statistics** — season totals, averages, record holders, a points-by-driver
@@ -56,7 +56,7 @@ Deployed URL: https://f1-paddock-alpha.vercel.app
 | `GET /api/compare?driver1=<id>&driver2=<id>` | Head-to-head comparison of two drivers. |
 | `GET /api/teams` | All teams in championship order, with their drivers. |
 | `GET /api/teams/:id` | One team by id, with its drivers. |
-| `GET /api/schedule` | All 24 races. Optional `month` (1–12) filter. |
+| `GET /api/schedule` | All 23 races. Optional `month` (1–12) filter. |
 | `GET /api/standings` | Drivers' and Constructors' championship standings. |
 | `GET /api/statistics` | Season totals, averages, leaders, and chart data. |
 

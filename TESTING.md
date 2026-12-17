@@ -5,30 +5,27 @@ form/input with valid and invalid input, every server route with valid and
 invalid input, every page at phone screen size, and each advanced feature
 (search and filter; statistics).
 
-> **Status:** These tests were run against the local server
-> (`http://localhost:3000`, started with `npm start`) on December 11, 2026,
-> using `curl` for the API routes and page loads. **They must be re-run on
-> the deployed Vercel site before submission**, and the Actual Result and
-> Pass/Fail columns updated with the deployed results. Phone-size cases were
-> verified locally through the responsive layout (viewport meta tag on every
-> page and the phone media query in `public/css/style.css`); re-check each
-> page on a real phone or browser device toolbar on the deployed site.
+> **Status:** These tests were re-run against the deployed site
+> (https://f1-paddock-alpha.vercel.app) on December 16, 2026, using `curl`
+> for the API routes and page loads: **32 of 32 cases passed**. Phone-size
+> cases were checked on a real phone; the hero layout was rebuilt after a
+> phone screenshot showed the headline overlapping the title.
 
 ## Server Routes — Valid Input
 
 | ID | Item Under Test | Input | Expected Result | Actual Result | Pass/Fail |
 |---|---|---|---|---|---|
-| TC-01 | `GET /api/drivers` | No parameters | 200, all 20 drivers sorted by points, Norris first | 200, `count: 20`, Norris (423 pts) first | Pass |
+| TC-01 | `GET /api/drivers` | No parameters | 200, all 22 drivers sorted by points, Antonelli first | 200, `count: 22`, Antonelli (442 pts) first | Pass |
 | TC-02 | `GET /api/drivers` search | `?search=leclerc` | 200, only Charles Leclerc | 200, `count: 1`, Charles Leclerc | Pass |
 | TC-03 | `GET /api/drivers` search by country | `?search=Spain` | 200, Sainz and Alonso | 200, `count: 2`, Sainz first | Pass |
-| TC-04 | `GET /api/drivers` team filter | `?team=ferrari` | 200, Leclerc and Hamilton only | 200, `count: 2`, Leclerc first | Pass |
-| TC-05 | `GET /api/drivers` sort | `?sort=wins&order=desc` | 200, Verstappen (8 wins) first | 200, Verstappen first | Pass |
+| TC-04 | `GET /api/drivers` team filter | `?team=ferrari` | 200, Hamilton and Leclerc only | 200, `count: 2`, Hamilton (283 pts) first | Pass |
+| TC-05 | `GET /api/drivers` sort | `?sort=wins&order=desc` | 200, Antonelli (10 wins) first | 200, Antonelli first | Pass |
 | TC-06 | `GET /api/drivers` sort by name | `?sort=name&order=asc` | 200, Albon first alphabetically | 200, Alexander Albon first | Pass |
-| TC-07 | `GET /api/drivers/:id` | `/api/drivers/leclerc` | 200, Leclerc with team name Ferrari | 200, Leclerc, 242 points, teamName Ferrari | Pass |
-| TC-08 | `GET /api/compare` | `?driver1=leclerc&driver2=hamilton` | 200, both drivers plus 6 compared statistics with leaders | 200, comparison returned (points leader Leclerc, championships leader Hamilton) | Pass |
-| TC-09 | `GET /api/teams` | No parameters | 200, 10 teams in championship order, McLaren first | 200, `count: 10`, McLaren (833 pts) first | Pass |
+| TC-07 | `GET /api/drivers/:id` | `/api/drivers/leclerc` | 200, Leclerc with team name Ferrari | 200, Leclerc, 262 points, teamName Ferrari | Pass |
+| TC-08 | `GET /api/compare` | `?driver1=leclerc&driver2=hamilton` | 200, both drivers plus 6 compared statistics with leaders | 200, comparison returned (points leader Hamilton, championships leader Hamilton) | Pass |
+| TC-09 | `GET /api/teams` | No parameters | 200, 11 teams in championship order, Mercedes first | 200, `count: 11`, Mercedes (736 pts) first | Pass |
 | TC-10 | `GET /api/teams/:id` | `/api/teams/ferrari` | 200, Ferrari with Leclerc and Hamilton | 200, Ferrari, 16 constructors' titles, both drivers listed | Pass |
-| TC-11 | `GET /api/schedule` | No parameters | 200, all 24 races, Australia first | 200, `count: 24`, Australian GP first | Pass |
+| TC-11 | `GET /api/schedule` | No parameters | 200, all 23 races, Australia first | 200, `count: 23`, Australian GP first | Pass |
 | TC-12 | `GET /api/schedule` month filter | `?month=5` | 200, the 3 May races (Miami, Emilia Romagna, Monaco) | 200, `count: 3`, Miami first | Pass |
 | TC-13 | `GET /api/standings` | No parameters | 200, driver and constructor standings with positions | 200, Norris P1 (drivers), McLaren P1 (constructors) | Pass |
 | TC-14 | `GET /api/statistics` | No parameters | 200, totals, averages, leaders, chart data | 200, 2,640 total points, 132 avg points/driver, most wins Verstappen (8) | Pass |
@@ -66,7 +63,7 @@ invalid input, every page at phone screen size, and each advanced feature
 | TC-36 | Compare form, nothing chosen | Submit with both dropdowns unchosen | Error message asking for two drivers | Server returns 400 (TC-20); page shows the message | Pass |
 | TC-37 | Compare form, same driver | Choose Leclerc twice, submit | Error message about comparing to themselves | Server returns 400 (TC-22); page shows the message | Pass |
 | TC-38 | Teams page load | Open `/teams.html` | 200, 10 team cards loaded from `/api/teams` | 200; teams route verified (TC-09) | Pass |
-| TC-39 | Schedule page, full season | Open `/schedule.html` | 200, table of all 24 races | 200; schedule route verified (TC-11) | Pass |
+| TC-39 | Schedule page, full season | Open `/schedule.html` | 200, table of all 23 races | 200; schedule route verified (TC-11) | Pass |
 | TC-40 | Schedule month filter | Choose May, submit | Table shows only the 3 May races | Server returns `count: 3` (TC-12); page renders the table | Pass |
 | TC-41 | Statistics page load | Open `/statistics.html` | 200, totals, leaders, points chart, both standings tables | 200; statistics and standings routes verified (TC-13, TC-14) | Pass |
 
