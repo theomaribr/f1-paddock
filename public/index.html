@@ -19,6 +19,7 @@
           <li><a href="teams.html">Teams</a></li>
           <li><a href="schedule.html">Schedule</a></li>
           <li><a href="statistics.html">Statistics</a></li>
+          <li><a href="game.html">Team Principal</a></li>
         </ul>
       </nav>
     </div>
@@ -100,41 +101,17 @@
               allowfullscreen loading="lazy"></iframe>
     </div>
 
-    <h2 class="section-title">Grand Prix <span class="red">Strategy Game</span></h2>
-    <p class="section-subtitle">You are the race engineer. Pick your driver and starting tire,
-       then manage pace, tire wear, pit stops, rain, and safety cars over 20 laps.
-       Soft tires are fast but wear out. Rain on slicks is a disaster. Finish on the podium.</p>
-    <div class="game-box strategy-box" id="strategy-box">
-      <div class="strategy-controls">
-        <label>Driver
-          <select id="strat-driver">
-            <option>Verstappen</option><option>Norris</option><option>Piastri</option>
-            <option>Leclerc</option><option>Hamilton</option><option>Russell</option>
-          </select>
-        </label>
-        <label>Starting tire
-          <select id="strat-tire">
-            <option value="soft">Soft (fast, wears quick)</option>
-            <option value="medium" selected>Medium (balanced)</option>
-            <option value="hard">Hard (slow, lasts long)</option>
-          </select>
-        </label>
-        <button class="btn" id="strat-start" type="button"><span>Start Race</span></button>
-      </div>
-      <div class="strategy-status">
-        <span id="strat-lap">Lap –/20</span>
-        <span id="strat-weather">Weather: Dry</span>
-        <span id="strat-tirelife">Tire life: –</span>
-      </div>
-      <div class="tire-bar"><div id="tire-bar-fill"></div></div>
-      <ol class="strategy-board" id="strat-board"></ol>
-      <p class="game-status" id="strat-message">Choose your driver and tire, then start the race.</p>
-      <div class="strategy-actions">
-        <button class="btn" data-pace="push" type="button"><span>Push</span></button>
-        <button class="btn" data-pace="balanced" type="button"><span>Balanced</span></button>
-        <button class="btn" data-pace="save" type="button"><span>Save Tires</span></button>
-        <button class="btn btn-outline" id="strat-pit" type="button"><span>Pit Stop</span></button>
-      </div>
+    <h2 class="section-title">Team <span class="red">Principal</span> Simulator</h2>
+    <p class="section-subtitle">Our full Formula 1 management game. Found your own team, design the livery,
+       hire drivers and engineers, develop ten car systems, sign sponsors, and run practice, qualifying
+       and 30-lap races from the pit wall across multiple seasons against nine rival teams.</p>
+    <div class="banner">
+      <img src="https://ppe.goodwood.com/globalassets/.road--racing/f1/2024/02-february/dts-review/1019872247-lat-20231007-gp2317_103251_onz8699.jpg?rxy=0.5,0.5"
+           alt="Formula 1 cars racing at night under lights">
+      <div class="banner-caption">Build. Develop. Race. Win.</div>
+    </div>
+    <div class="hero-buttons" style="margin-bottom:2.6rem">
+      <a class="btn" href="game.html"><span>Play Team Principal</span></a>
     </div>
 
     <h2 class="section-title">Championship <span class="red">Top 3</span></h2>
