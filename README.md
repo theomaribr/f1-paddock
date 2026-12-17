@@ -32,7 +32,11 @@ Deployed URL: https://f1-paddock-alpha.vercel.app
 - **Statistics** — season totals, averages, record holders, a points-by-driver
   chart, and the full Drivers' and Constructors' standings.
   *(Advanced feature: statistics.)*
-
+- **Team Principal** - a Formula 1 management simulator game. Create your own team,
+  sign drivers and staff, upgrade your car and facilities, manage sponsors and money,
+  and run race weekends with practice, qualifying, pit strategy, weather, and
+  safety cars across a full championship season.
+  
 ## How It Works
 
 - **Front end:** plain HTML, CSS, and JavaScript in the `public/` folder.
