@@ -700,3 +700,6 @@ body { background: #050507; }
   .hero-giant { top: 7%; }
   .hero-stats { gap: 1.6rem; }
 }
+.video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
+  border: 1px solid #2c2c38; box-shadow: 0 0 70px rgba(225,6,0,.28); margin-bottom: 2.6rem; background: #000; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
