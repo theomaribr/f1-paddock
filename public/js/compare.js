@@ -55,13 +55,21 @@ document.getElementById("compare-form").addEventListener("submit", async (event)
     const data = await fetchJson(`/api/compare?${params.toString()}`);
     showMessage(message, "", "info");
 
-    const rows = data.comparison.map((row) => `
-      <tr>
-        <td>${STAT_LABELS[row.stat] || row.stat}</td>
-        <td class="${row.leader === data.driver1.id ? "leader" : ""}">${row.driver1}</td>
-        <td class="${row.leader === data.driver2.id ? "leader" : ""}">${row.driver2}</td>
-      </tr>
-    `).join("");
+    const rows = data.comparison.map((row) => {
+      const max = Math.max(row.driver1, row.driver2, 1);
+      return `
+      <div class="stat-compare-row">
+        <div class="stat-side left">
+          <strong class="${row.leader === data.driver1.id ? "leader" : ""}">${row.driver1}</strong>
+          <div class="stat-bar left"><div style="width:${(row.driver1 / max) * 100}%"></div></div>
+        </div>
+        <div class="stat-name">${STAT_LABELS[row.stat] || row.stat}</div>
+        <div class="stat-side right">
+          <div class="stat-bar right"><div style="width:${(row.driver2 / max) * 100}%"></div></div>
+          <strong class="${row.leader === data.driver2.id ? "leader" : ""}">${row.driver2}</strong>
+        </div>
+      </div>`;
+    }).join("");
 
     result.innerHTML = `
       <div class="compare-heads">
@@ -69,19 +77,8 @@ document.getElementById("compare-form").addEventListener("submit", async (event)
         <div class="vs-badge">VS</div>
         ${driverHead(data.driver2)}
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Statistic</th>
-              <th>${escapeHtml(data.driver1.name)}</th>
-              <th>${escapeHtml(data.driver2.name)}</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-      <p class="section-subtitle" style="margin-top:1rem">The higher number in each row is highlighted in green.</p>
+      <div class="stat-compare">${rows}</div>
+      <p class="section-subtitle" style="margin-top:1rem">The higher number in each row is highlighted in green. Bars are scaled to the leader in each statistic.</p>
     `;
   } catch (error) {
     result.innerHTML = "";
@@ -89,4 +86,9 @@ document.getElementById("compare-form").addEventListener("submit", async (event)
   }
 });
 
-loadDriverOptions();
+loadDriverOptions().then(() => {
+  // Show a real comparison immediately so the stats are visible on load.
+  driver1Select.value = "norris";
+  driver2Select.value = "verstappen";
+  document.getElementById("compare-form").requestSubmit();
+});

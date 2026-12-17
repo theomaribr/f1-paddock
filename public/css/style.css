@@ -799,3 +799,20 @@ body { background: #050507; }
   .g-board li { grid-template-columns: 2.4rem 1fr 1fr; }
   .game-tabs { top: 56px; }
 }
+
+/* compare stat bars */
+.stat-compare { background: #101016; border: 1px solid #23232e; border-radius: 16px; padding: 1.2rem; margin-top: 1.2rem; }
+.stat-compare-row { display: grid; grid-template-columns: 1fr 11rem 1fr; gap: 1rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid #1e1e28; }
+.stat-compare-row:last-child { border-bottom: none; }
+.stat-side { display: flex; align-items: center; gap: .8rem; }
+.stat-side strong { font-size: 1.6rem; font-weight: 900; font-style: italic; min-width: 3.2rem; }
+.stat-side.left strong { text-align: right; }
+.stat-side strong.leader { color: #7dff8a; }
+.stat-name { text-align: center; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-size: .82rem; color: var(--gray); }
+.stat-bar { flex: 1; height: 14px; background: #22222e; border-radius: 999px; overflow: hidden; display: flex; }
+.stat-bar.left { justify-content: flex-end; }
+.stat-bar div { height: 100%; background: linear-gradient(90deg, #a80400, #ff1a12); border-radius: 999px; transition: width .6s ease; }
+@media (max-width: 640px) {
+  .stat-compare-row { grid-template-columns: 1fr 7rem 1fr; gap: .5rem; }
+  .stat-side strong { font-size: 1.2rem; min-width: 2.2rem; }
+}
