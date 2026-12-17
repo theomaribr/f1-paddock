@@ -16,7 +16,7 @@ Built for the SDET 101 Final Project: Web Application (FA26-SDET101003).
 
 ## Deployed Application
 
-Deployed URL: _to be added after the Vercel deployment_
+Deployed URL: https://f1-paddock-alpha.vercel.app
 
 ## What the Application Does
 
