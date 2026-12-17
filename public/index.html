@@ -100,16 +100,41 @@
               allowfullscreen loading="lazy"></iframe>
     </div>
 
-    <h2 class="section-title">Lights Out <span class="red">Reaction Game</span></h2>
-    <p class="section-subtitle">Five red lights, then they go out. Click as fast as you can
-       when the lights disappear. Real F1 drivers react in about 0.2 seconds.</p>
-    <div class="game-box" id="game-box">
-      <div class="game-lights" aria-hidden="true">
-        <span class="game-light"></span><span class="game-light"></span><span class="game-light"></span><span class="game-light"></span><span class="game-light"></span>
+    <h2 class="section-title">Grand Prix <span class="red">Strategy Game</span></h2>
+    <p class="section-subtitle">You are the race engineer. Pick your driver and starting tire,
+       then manage pace, tire wear, pit stops, rain, and safety cars over 20 laps.
+       Soft tires are fast but wear out. Rain on slicks is a disaster. Finish on the podium.</p>
+    <div class="game-box strategy-box" id="strategy-box">
+      <div class="strategy-controls">
+        <label>Driver
+          <select id="strat-driver">
+            <option>Verstappen</option><option>Norris</option><option>Piastri</option>
+            <option>Leclerc</option><option>Hamilton</option><option>Russell</option>
+          </select>
+        </label>
+        <label>Starting tire
+          <select id="strat-tire">
+            <option value="soft">Soft (fast, wears quick)</option>
+            <option value="medium" selected>Medium (balanced)</option>
+            <option value="hard">Hard (slow, lasts long)</option>
+          </select>
+        </label>
+        <button class="btn" id="strat-start" type="button"><span>Start Race</span></button>
       </div>
-      <p class="game-status" id="game-status">Press start, wait for the lights to go out, then click anywhere in the box.</p>
-      <p class="game-best" id="game-best"></p>
-      <button class="btn" id="game-start" type="button"><span>Start</span></button>
+      <div class="strategy-status">
+        <span id="strat-lap">Lap –/20</span>
+        <span id="strat-weather">Weather: Dry</span>
+        <span id="strat-tirelife">Tire life: –</span>
+      </div>
+      <div class="tire-bar"><div id="tire-bar-fill"></div></div>
+      <ol class="strategy-board" id="strat-board"></ol>
+      <p class="game-status" id="strat-message">Choose your driver and tire, then start the race.</p>
+      <div class="strategy-actions">
+        <button class="btn" data-pace="push" type="button"><span>Push</span></button>
+        <button class="btn" data-pace="balanced" type="button"><span>Balanced</span></button>
+        <button class="btn" data-pace="save" type="button"><span>Save Tires</span></button>
+        <button class="btn btn-outline" id="strat-pit" type="button"><span>Pit Stop</span></button>
+      </div>
     </div>
 
     <h2 class="section-title">Championship <span class="red">Top 3</span></h2>
