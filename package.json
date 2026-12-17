@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Formula 1 fan website: explore drivers, teams, race schedules, and statistics, and compare drivers side by side.","engines":{"node":">=18"},"main":"server.js","name":"f1-paddock","scripts":{"start":"node server.js"},"version":"1.0.0"}
