@@ -854,3 +854,27 @@ body { background: #050507; }
   .compare-heads { grid-template-columns: 1fr auto 1fr; gap: .5rem; }
   .vs-badge { font-size: 1.2rem; }
 }
+
+/* ---------- modern type: Archivo display + Inter body, bigger & thicker ---------- */
+body { font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 17px; }
+h1, h2, h3, .logo, .hero-giant, .section-title, .btn, .main-nav a,
+.hero-stats strong, .stat-side strong, .g-big, .vs-badge, .banner-caption,
+.game-tabs button, .driver-number {
+  font-family: "Archivo", "Inter", Arial, sans-serif;
+}
+.hero-giant { font-weight: 900; letter-spacing: -0.035em; }
+.hero h1 { font-size: clamp(3rem, 7.5vw, 5.4rem); font-weight: 900; letter-spacing: -0.02em; line-height: .98; }
+.section-title { font-size: clamp(2.3rem, 6vw, 3.8rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.02; }
+.logo { font-size: 1.8rem; font-weight: 900; letter-spacing: -0.01em; }
+.main-nav a { font-size: 1rem; font-weight: 800; }
+.feature-tile h3, .card h3, .g-card h3 { font-size: 1.45rem; font-weight: 900; letter-spacing: -0.01em; }
+.hero-stats strong { font-size: 2.1rem; font-weight: 900; }
+.btn { font-size: 1.02rem; font-weight: 900; padding: .9rem 1.7rem; }
+.hero-kicker { font-family: "Archivo", sans-serif; font-size: 1.05rem; letter-spacing: 4px; }
+.game-hero h1 { font-weight: 900; letter-spacing: -0.02em; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero h1 { font-size: clamp(2.7rem, 13vw, 3.6rem); }
+  .section-title { font-size: clamp(2rem, 10vw, 2.7rem); }
+  .logo { font-size: 1.45rem; }
+}
