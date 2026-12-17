@@ -723,3 +723,10 @@ body { background: #050507; }
   transition: opacity .25s ease; }
 .to-top.show { opacity: 1; pointer-events: auto; }
 @media (max-width: 640px) { .game-light { width: 40px; height: 40px; } }
+
+/* live video wallpaper hero */
+.hero-video { position: absolute; inset: 0; overflow: hidden; z-index: 1; background: #000; }
+.hero-video iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 177.78vh; height: 56.25vw; min-width: 100%; min-height: 100%; border: 0; pointer-events: none; }
+.hero-giant { z-index: 2; opacity: .94; }
+.hero-overlay { z-index: 3; }
