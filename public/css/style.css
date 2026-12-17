@@ -668,3 +668,35 @@ td.leader {
     align-items: stretch;
   }
 }
+
+/* ---------- reference redesign: giant type, red cards, light streaks ---------- */
+body { background: #050507; }
+.site-header { background: rgba(5,5,7,.96); border-bottom: 1px solid #2a0a0a; }
+.hero { min-height: min(92vh, 820px); background: radial-gradient(ellipse at 75% 45%, rgba(225,6,0,.38), transparent 55%), #050507; }
+.hero-giant {
+  position: absolute; top: 4%; left: 50%; transform: translateX(-50%);
+  font-size: clamp(4.5rem, 17vw, 15rem); font-weight: 900; font-style: italic;
+  letter-spacing: -0.03em; line-height: .9; color: #fff; white-space: nowrap;
+  text-transform: uppercase; z-index: 1; pointer-events: none;
+  text-shadow: 0 0 60px rgba(225,6,0,.45);
+}
+.hero img { position: absolute; inset: auto 0 0 0; height: 82%; object-position: center 68%; opacity: .96; z-index: 2;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
+.hero-overlay { z-index: 3; align-items: flex-end; background: linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.35) 42%, transparent 70%); }
+.hero-text { padding-bottom: 2.6rem; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
+.hero-stats { display: flex; gap: 2.6rem; margin-top: 1.8rem; }
+.hero-stats strong { display: block; font-size: 1.7rem; font-weight: 900; font-style: italic; }
+.hero-stats span { color: var(--gray); text-transform: uppercase; letter-spacing: 1.5px; font-size: .78rem; font-weight: 700; }
+.section-title { font-size: clamp(2rem, 5.5vw, 3.4rem); letter-spacing: -0.01em; }
+.feature-tile { background: #101016; border: 1px solid #23232e; border-radius: 14px; transition: transform .18s ease, border-color .18s ease; }
+.feature-tile:hover { transform: translateY(-4px); border-color: var(--f1-red); }
+.feature-tile:nth-child(3) { background: linear-gradient(150deg, #ff1a12, #a80400); border-color: transparent; }
+.feature-tile:nth-child(3) p { color: #ffe2e0; }
+.page-hero { background: radial-gradient(ellipse at 85% 0%, rgba(225,6,0,.5), transparent 55%), linear-gradient(120deg, #160000, #050507 65%); }
+.banner { border-radius: 16px; overflow: hidden; position: relative; }
+@media (max-width: 640px) {
+  .hero { min-height: 78vh; }
+  .hero-giant { top: 7%; }
+  .hero-stats { gap: 1.6rem; }
+}
