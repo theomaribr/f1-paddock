@@ -12,7 +12,7 @@ Built for the SDET 101 Final Project: Web Application (FA26-SDET101003).
 ## Group Members
 
 - Mohamed Ibrahim
-- Joey
+- Joey Nunez
 
 ## Deployed Application
 

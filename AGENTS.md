@@ -6,7 +6,7 @@ Our group proposes to create a website for Formula 1 fans to explore drivers, te
 
 - **Application name:** F1 Paddock
 - **Group name:** Formula 1
-- **Group members:** Mohamed Ibrahim and Joey
+- **Group members:** Mohamed Ibrahim and Joey Nunez
 - **Pages:** Home, Drivers, Compare Drivers, Teams, Race Schedule, Statistics
 - **Advanced features (one per group member):**
   1. Search and filter — search drivers by name or country, filter by team,
