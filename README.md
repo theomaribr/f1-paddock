@@ -21,14 +21,14 @@ Deployed URL: https://f1-paddock-alpha.vercel.app
 ## What the Application Does
 
 - **Home** — introduction to the site and the top 3 of the Drivers' Championship.
-- **Drivers** — all 20 drivers of the 2025 season, with search by name or
+- **Drivers** — all 22 drivers of the 2026 season, with search by name or
   country, filtering by team, and sorting by points, wins, podiums, poles,
   or name. *(Advanced feature: search and filter.)*
-- **Compare Drivers** — pick any two drivers and see their 2025 season and
+- **Compare Drivers** — pick any two drivers and see their 2026 season and
   career numbers side by side, with the leader of each statistic highlighted.
 - **Teams** — the 10 constructors in championship order, with their bases,
   team principals, drivers, and title history.
-- **Race Schedule** — all 24 Grands Prix of the 2025 season, filterable by month.
+- **Race Schedule** — all 23 Grands Prix of the 2026 season, filterable by month.
 - **Statistics** — season totals, averages, record holders, a points-by-driver
   chart, and the full Drivers' and Constructors' standings.
   *(Advanced feature: statistics.)*
@@ -38,7 +38,7 @@ Deployed URL: https://f1-paddock-alpha.vercel.app
 - **Front end:** plain HTML, CSS, and JavaScript in the `public/` folder.
   No front-end frameworks.
 - **Server:** Node.js with Express. The entry point is `server.js` in the
-  repository root. The 2025 season data lives on the server in
+  repository root. The 2026 season data lives on the server in
   `data/f1data.js` and is served through JSON API routes. The front end
   sends requests to these routes and displays the responses. Invalid input
   (for example an empty search, an unknown team, or comparing a driver to
@@ -76,7 +76,7 @@ from the `PORT` environment variable if one is set.
 
 ```
 server.js          Express server and API routes (repository root)
-data/f1data.js     2025 season data (drivers, teams, schedule)
+data/f1data.js     2026 season data (drivers, teams, schedule)
 public/            Front end: HTML pages, css/style.css, js/*.js
 vercel.json        Vercel deployment configuration
 README.md          This file
@@ -91,4 +91,4 @@ TESTING.md         Test cases and results
   environment variables, and `.env` is excluded by `.gitignore`.
 - Images are referenced by URL; the app has no file uploads.
 - This is a fan-made student project. It is not affiliated with Formula 1,
-  the FIA, or any team. Season figures are the 2025 championship data.
+  the FIA, or any team. Season figures are the 2026 championship data.

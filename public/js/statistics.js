@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       </div>
 
       <h2 class="section-title">Points by <span class="red">Driver</span></h2>
-      <p class="section-subtitle">2025 championship points, charted from the server data.</p>
+      <p class="section-subtitle">2026 championship points, charted from the server data.</p>
       <div class="chart" style="margin-bottom:2.4rem">${chartRows}</div>
 
       <h2 class="section-title">Drivers' <span class="red">Championship</span></h2>

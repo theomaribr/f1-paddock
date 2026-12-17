@@ -8,10 +8,10 @@ const driver1Select = document.getElementById("driver1-select");
 const driver2Select = document.getElementById("driver2-select");
 
 const STAT_LABELS = {
-  points: "2025 Points",
-  wins: "2025 Wins",
-  podiums: "2025 Podiums",
-  poles: "2025 Pole Positions",
+  points: "2026 Points",
+  wins: "2026 Wins",
+  podiums: "2026 Podiums",
+  poles: "2026 Pole Positions",
   championships: "World Championships",
   careerWins: "Career Wins"
 };
@@ -88,7 +88,7 @@ document.getElementById("compare-form").addEventListener("submit", async (event)
 
 loadDriverOptions().then(() => {
   // Show a real comparison immediately so the stats are visible on load.
-  driver1Select.value = "norris";
+  driver1Select.value = "antonelli";
   driver2Select.value = "verstappen";
   document.getElementById("compare-form").requestSubmit();
 });

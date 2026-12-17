@@ -14,8 +14,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         <p class="card-meta">${escapeHtml(team.base)}</p>
         <div class="stat-row"><span class="stat-label">Drivers</span><span class="stat-value">${team.drivers.map(escapeHtml).join(" &amp; ")}</span></div>
         <div class="stat-row"><span class="stat-label">Team Principal</span><span class="stat-value">${escapeHtml(team.principal)}</span></div>
-        <div class="stat-row"><span class="stat-label">2025 Points</span><span class="stat-value">${team.points}</span></div>
-        <div class="stat-row"><span class="stat-label">2025 Wins</span><span class="stat-value">${team.wins}</span></div>
+        <div class="stat-row"><span class="stat-label">2026 Points</span><span class="stat-value">${team.points}</span></div>
+        <div class="stat-row"><span class="stat-label">2026 Wins</span><span class="stat-value">${team.wins}</span></div>
         <div class="stat-row"><span class="stat-label">Constructors' Titles</span><span class="stat-value">${team.constructorsTitles}</span></div>
       </article>
     `).join("");
