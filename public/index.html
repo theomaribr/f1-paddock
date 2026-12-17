@@ -97,6 +97,18 @@
               allowfullscreen loading="lazy"></iframe>
     </div>
 
+    <h2 class="section-title">Lights Out <span class="red">Reaction Game</span></h2>
+    <p class="section-subtitle">Five red lights, then they go out. Click as fast as you can
+       when the lights disappear. Real F1 drivers react in about 0.2 seconds.</p>
+    <div class="game-box" id="game-box">
+      <div class="game-lights" aria-hidden="true">
+        <span class="game-light"></span><span class="game-light"></span><span class="game-light"></span><span class="game-light"></span><span class="game-light"></span>
+      </div>
+      <p class="game-status" id="game-status">Press start, wait for the lights to go out, then click anywhere in the box.</p>
+      <p class="game-best" id="game-best"></p>
+      <button class="btn" id="game-start" type="button"><span>Start</span></button>
+    </div>
+
     <h2 class="section-title">Championship <span class="red">Top 3</span></h2>
     <p class="section-subtitle">The top of the 2025 Drivers' Championship, loaded from the server.</p>
     <div id="home-message" class="message"></div>

@@ -703,3 +703,23 @@ body { background: #050507; }
 .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden;
   border: 1px solid #2c2c38; box-shadow: 0 0 70px rgba(225,6,0,.28); margin-bottom: 2.6rem; background: #000; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- interactivity ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.revealed { opacity: 1; transform: none; }
+.feature-tile, .card { will-change: transform; }
+.game-box { background: #0d0d13; border: 1px solid #262633; border-radius: 16px;
+  padding: 2rem 1.25rem; text-align: center; margin-bottom: 2.6rem; cursor: pointer;
+  box-shadow: inset 0 0 80px rgba(225,6,0,.08); }
+.game-lights { display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.2rem; }
+.game-light { width: 52px; height: 52px; border-radius: 50%; background: #2a1214;
+  border: 3px solid #3a3a48; transition: background .12s ease, box-shadow .12s ease; }
+.game-light.on { background: #ff1a12; box-shadow: 0 0 34px rgba(255,26,18,.85); }
+.game-status { font-size: 1.1rem; font-weight: 700; min-height: 1.6em; }
+.game-best { color: var(--gray); margin: .4rem 0 1.1rem; min-height: 1.2em; }
+.to-top { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 200; background: var(--f1-red);
+  color: #fff; border: none; border-radius: 999px; padding: .65rem 1.1rem; font-weight: 800;
+  font-style: italic; text-transform: uppercase; cursor: pointer; opacity: 0; pointer-events: none;
+  transition: opacity .25s ease; }
+.to-top.show { opacity: 1; pointer-events: auto; }
+@media (max-width: 640px) { .game-light { width: 40px; height: 40px; } }

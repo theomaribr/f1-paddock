@@ -33,3 +33,66 @@ function escapeHtml(text) {
   div.textContent = String(text);
   return div.innerHTML;
 }
+
+// ---------- interactivity: scroll reveal, tilt, counters, parallax ----------
+document.addEventListener("DOMContentLoaded", () => {
+  const revealTargets = document.querySelectorAll(
+    ".feature-tile, .card, .section-title, .video-frame, .game-box, .banner");
+  revealTargets.forEach((el) => el.classList.add("reveal"));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach((el) => observer.observe(el));
+
+  // 3D tilt on cards following the mouse
+  document.querySelectorAll(".feature-tile, .card").forEach((card) => {
+    card.addEventListener("mousemove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+  });
+
+  // Animated hero counters
+  document.querySelectorAll(".hero-stats strong").forEach((el) => {
+    const target = Number(el.textContent);
+    if (!target) return;
+    let current = 0;
+    const step = () => {
+      current += Math.max(1, Math.round(target / 24));
+      if (current >= target) { el.textContent = target; return; }
+      el.textContent = current;
+      requestAnimationFrame(step);
+    };
+    step();
+  });
+
+  // Hero parallax: giant word and car drift with the mouse
+  const hero = document.querySelector(".hero");
+  const giant = document.querySelector(".hero-giant");
+  if (hero && giant) {
+    hero.addEventListener("mousemove", (event) => {
+      const x = event.clientX / window.innerWidth - 0.5;
+      giant.style.transform = `translateX(calc(-50% + ${x * -26}px))`;
+    });
+  }
+
+  // Back to top button
+  const topButton = document.createElement("button");
+  topButton.className = "to-top";
+  topButton.textContent = "↑ Top";
+  topButton.setAttribute("aria-label", "Back to top");
+  document.body.appendChild(topButton);
+  window.addEventListener("scroll", () => {
+    topButton.classList.toggle("show", window.scrollY > 600);
+  });
+  topButton.addEventListener("click", () =>
+    window.scrollTo({ top: 0, behavior: "smooth" }));
+});
