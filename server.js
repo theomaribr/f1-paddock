@@ -196,7 +196,7 @@ app.get("/api/statistics", (req, res) => {
   const mostPoles = [...drivers].sort((a, b) => b.poles - a.poles)[0];
 
   res.json({
-    season: 2025,
+    season: 2026,
     totals: {
       drivers: drivers.length,
       teams: teams.length,
