@@ -878,3 +878,17 @@ h1, h2, h3, .logo, .hero-giant, .section-title, .btn, .main-nav a,
   .section-title { font-size: clamp(2rem, 10vw, 2.7rem); }
   .logo { font-size: 1.45rem; }
 }
+
+/* ---------- Drive to Survive poster type ---------- */
+.hero-giant {
+  font-style: normal; font-weight: 900; letter-spacing: -0.015em;
+  font-size: clamp(4.2rem, 16.5vw, 15.5rem); top: 9%; width: 100%; text-align: center;
+  text-shadow: 0 6px 44px rgba(0,0,0,.75), 0 0 70px rgba(225,6,0,.35);
+}
+.hero-kicker { letter-spacing: .85em; font-weight: 800; font-size: clamp(.8rem, 2.4vw, 1.15rem); color: #fff; }
+.hero h1, .section-title, .logo, .feature-tile h3, .card h3 { font-style: normal; }
+.hero h1 { text-transform: uppercase; }
+@media (max-width: 640px) {
+  .hero-giant { font-size: clamp(3.4rem, 17vw, 5.2rem); top: 7%; }
+  .hero-kicker { letter-spacing: .45em; }
+}
