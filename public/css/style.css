@@ -915,3 +915,5 @@ h1, h2, h3, .logo, .hero-giant, .section-title, .btn, .main-nav a,
   .hero-stats strong { font-size: 1.7rem; }
   .hero-stats span { font-size: .68rem; letter-spacing: 1px; }
 }
+.hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
