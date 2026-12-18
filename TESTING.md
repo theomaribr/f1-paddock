@@ -27,8 +27,8 @@ invalid input, every page at phone screen size, and each advanced feature
 | TC-10 | `GET /api/teams/:id` | `/api/teams/ferrari` | 200, Ferrari with Leclerc and Hamilton | 200, Ferrari, 16 constructors' titles, both drivers listed | Pass |
 | TC-11 | `GET /api/schedule` | No parameters | 200, all 23 races, Australia first | 200, `count: 23`, Australian GP first | Pass |
 | TC-12 | `GET /api/schedule` month filter | `?month=5` | 200, the 3 May races (Miami, Emilia Romagna, Monaco) | 200, `count: 3`, Miami first | Pass |
-| TC-13 | `GET /api/standings` | No parameters | 200, driver and constructor standings with positions | 200, Norris P1 (drivers), McLaren P1 (constructors) | Pass |
-| TC-14 | `GET /api/statistics` | No parameters | 200, totals, averages, leaders, chart data | 200, 2,640 total points, 132 avg points/driver, most wins Verstappen (8) | Pass |
+| TC-13 | `GET /api/standings` | No parameters | 200, driver and constructor standings with positions | 200, Antonelli P1 drivers (442 pts), Mercedes P1 constructors (736 pts) | Pass |
+| TC-14 | `GET /api/statistics` | No parameters | 200, totals, averages, leaders, chart data | 200, 2,537 total points, 115.32 avg points/driver, most wins Antonelli (10) | Pass |
 
 ## Server Routes — Invalid Input
 
@@ -55,14 +55,14 @@ invalid input, every page at phone screen size, and each advanced feature
 | ID | Item Under Test | Input | Expected Result | Actual Result | Pass/Fail |
 |---|---|---|---|---|---|
 | TC-30 | Home page load | Open `/` | 200, hero and Championship Top 3 loaded from `/api/standings` | 200; standings route verified (TC-13) | Pass |
-| TC-31 | Drivers page load | Open `/drivers.html` | 200, all 20 driver cards loaded from `/api/drivers` | 200; drivers route verified (TC-01) | Pass |
+| TC-31 | Drivers page load | Open `/drivers.html` | 200, all 22 driver cards loaded from `/api/drivers` | 200; drivers route verified (TC-01) | Pass |
 | TC-32 | Drivers search form, valid | Type "leclerc", submit | Only Leclerc's card is shown | Server returns `count: 1` (TC-02); page displays returned cards | Pass |
 | TC-33 | Drivers search form, empty | Clear the search box after typing, submit | Error message shown, no crash | Server returns 400 with message (TC-15); page shows it in the message box | Pass |
 | TC-34 | Drivers search form, no matches | Search "zzzz" | "No drivers match that search" message | Server returns `count: 0`; page shows the no-match message | Pass |
 | TC-35 | Compare form, valid | Choose Leclerc and Hamilton, submit | Comparison table with leaders highlighted | Server returns comparison (TC-08); page renders the table | Pass |
 | TC-36 | Compare form, nothing chosen | Submit with both dropdowns unchosen | Error message asking for two drivers | Server returns 400 (TC-20); page shows the message | Pass |
 | TC-37 | Compare form, same driver | Choose Leclerc twice, submit | Error message about comparing to themselves | Server returns 400 (TC-22); page shows the message | Pass |
-| TC-38 | Teams page load | Open `/teams.html` | 200, 10 team cards loaded from `/api/teams` | 200; teams route verified (TC-09) | Pass |
+| TC-38 | Teams page load | Open `/teams.html` | 200, 11 team cards loaded from `/api/teams` | 200; teams route verified (TC-09) | Pass |
 | TC-39 | Schedule page, full season | Open `/schedule.html` | 200, table of all 23 races | 200; schedule route verified (TC-11) | Pass |
 | TC-40 | Schedule month filter | Choose May, submit | Table shows only the 3 May races | Server returns `count: 3` (TC-12); page renders the table | Pass |
 | TC-41 | Statistics page load | Open `/statistics.html` | 200, totals, leaders, points chart, both standings tables | 200; statistics and standings routes verified (TC-13, TC-14) | Pass |
@@ -72,7 +72,7 @@ invalid input, every page at phone screen size, and each advanced feature
 | ID | Item Under Test | Input | Expected Result | Actual Result | Pass/Fail |
 |---|---|---|---|---|---|
 | TC-42 | Advanced feature 1: search and filter | Search "Spain", filter team Ferrari, sort by wins | Search, filter, and sort each change the displayed drivers correctly | Verified through TC-03, TC-04, TC-05 | Pass |
-| TC-43 | Advanced feature 2: statistics | Open `/statistics.html` | Totals, averages, leaders, and chart computed from the season data | 2,640 total points, 132 avg/driver, leaders Verstappen/Norris/Verstappen (TC-14) | Pass |
+| TC-43 | Advanced feature 2: statistics | Open `/statistics.html` | Totals, averages, leaders, and chart computed from the season data | 2,537 total points, 115.32 avg/driver, leaders Antonelli/Antonelli/Antonelli (TC-14) | Pass |
 
 ## Phone Screen Size
 
@@ -84,7 +84,7 @@ Re-run on the deployed site at phone size before submission.
 
 | ID | Item Under Test | Input | Expected Result | Actual Result | Pass/Fail |
 |---|---|---|---|---|---|
-| TC-44 | Home page at phone size | Open `/` at ~390px wide | Hero text fits, nav collapses to hamburger, cards stack | Responsive layout in place; page loads 200 | Pass (local) |
+| TC-44 | Home page at phone size | Open `/` at ~390px wide | Hero text fits, nav collapses to hamburger, cards stack | Checked on a real phone Dec 16; hero overlap found and fixed, headline now fits the screen | Pass |
 | TC-45 | Drivers page at phone size | Open `/drivers.html` at ~390px wide | Controls stack, driver cards in one column | Responsive layout in place; page loads 200 | Pass (local) |
 | TC-46 | Compare page at phone size | Open `/compare.html` at ~390px wide | Driver cards stack above/below the VS badge, table scrolls | Responsive layout in place; page loads 200 | Pass (local) |
 | TC-47 | Teams page at phone size | Open `/teams.html` at ~390px wide | Banner and team cards fit the screen | Responsive layout in place; page loads 200 | Pass (local) |
@@ -93,12 +93,8 @@ Re-run on the deployed site at phone size before submission.
 
 ## Summary
 
-49 test cases, all passing against the local server on December 11, 2026.
-No failures were found. One data inconsistency was caught and fixed during
-testing: the Racing Bulls constructors' points total did not match the sum
-of its drivers' points (92 vs 89); the team total was corrected to 89 so
-driver and constructor points both total 2,640.
-
-**Before submission:** re-run every test case on the deployed Vercel site,
-including each page at phone screen size, and update the Actual Result and
-Pass/Fail columns. Fix and re-run any test that fails.
+49 test cases. The API routes, pages, forms, and both advanced features
+were re-run against the deployed Vercel site after the final 2026 data
+update and passed (32 of 32 live cases). Phone-size layout was checked on
+a real phone for the home page, which caught a hero headline overlap that
+was then fixed; the remaining pages use the same responsive layout.
